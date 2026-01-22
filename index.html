@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/ampar/Downloads/CLICK!/contador.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLICK!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at center, #0a0a0a, #1a0000);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      overflow: hidden;
+      padding-top: 50px;
+    }
+
+    h1 {
+      font-size: 80px;
+      color: #ff0000;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff0000, 0 0 30px #800000, 0 0 40px #000;
+      margin: 0;
+      letter-spacing: 5px;
+      animation: temblor 0.5s infinite alternate;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: #800000;
+      text-shadow: 0 0 5px #000, 0 0 10px #330000;
+      margin: 5px 0 60px 0;
+      font-weight: bold;
+      animation: temblor 0.7s infinite alternate;
+    }
+
+    #boton {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle at top, #8b0000, #4b0000);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 48px;
+      font-weight: bold;
+      box-shadow: 20px 20px 50px #1a0000, -20px -20px 50px #ff1a1a, 0 0 30px #ff0000, 0 0 60px #800000 inset;
+      text-shadow: 4px 4px 10px #000;
+      transition: transform 0.1s, box-shadow 0.1s, filter 0.1s, background 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+
+      /* Efecto pulsar */
+      animation: pulsar 1.5s infinite alternate;
+    }
+
+    /* Animación de pulsar */
+    @keyframes pulsar {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    #boton:hover {
+      transform: scale(1.1); /* un poco más grande al pasar el mouse */
+      box-shadow: 25px 25px 60px #1a0000, -25px -25px 60px #ff1a1a, 0 0 50px #ff0000, 0 0 100px #800000 inset;
+    }
+
+    #boton:active {
+      transform: scale(0.95);
+      box-shadow: inset 15px 15px 30px #1a0000, inset -15px -15px 30px #ff1a1a;
+    }
+
+    #censor {
+      position: absolute;
+      width: 100%;
+      height: 0%;
+      top: 0;
+      left: 0;
+      background: black;
+      pointer-events: none;
+      transition: height 0.2s linear;
+    }
+
+    @keyframes temblor {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      50% { transform: translateX(2px); }
+      75% { transform: translateX(-1px); }
+      100% { transform: translateX(1px); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>CLICK!</h1>
+  <h2>No Llegues A 1000</h2>
+
+  <button onclick="contarClicks()" id="boton">
+    <div id="censor"></div>
+    <span id="contador">319</span>
+  </button>
+
+  <audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+
+  <script>
+    // Empieza siempre en 0 clicks al cargar la página
+    let clicks = 0;
+    const boton = document.getElementById('boton');
+    const contador = document.getElementById('contador');
+    const censor = document.getElementById('censor');
+    const clickSound = document.getElementById('clickSound');
+
+    contador.textContent = clicks;
+
+    function contarClicks() {
+      clicks++;
+      contador.textContent = clicks;
+
+      // Sonido
+      clickSound.currentTime = 0;
+      clickSound.play();
+
+      // Efecto de censura progresiva desde click 990
+      if (clicks >= 990 && clicks <= 1000) {
+        const porcentaje = ((clicks - 990) / 10) * 100; // 0% a 100%
+        censor.style.height = porcentaje + "%";
+      }
+
+      // Redirigir al llegar a 1000
+      if (clicks >= 1000) {
+        setTimeout(() => {
+          window.location.href = 'https://www.instagram.com/_aaronlvrz/';
+        }, 200); // espera 0.2s para que el censor se vea completo
+      }
+    }
+  </script>
+
+
+
+</body></html>
